@@ -3,12 +3,12 @@ using CashFlow.Exception;
 using FluentValidation;
 using System.Xml;
 
-namespace CashFlow.Application.UseCases.Expenses.Register
+namespace CashFlow.Application.UseCases.Expenses
 {
-    public class RegisterExpenseValidator
-        : AbstractValidator<RequestRegisterExpensesJson>
+    public class ExpenseValidator
+        : AbstractValidator<RequestExpensesJson>
     {
-        public RegisterExpenseValidator()
+        public ExpenseValidator()
         {
             RuleFor(expense => expense.Title)
                 .NotEmpty()

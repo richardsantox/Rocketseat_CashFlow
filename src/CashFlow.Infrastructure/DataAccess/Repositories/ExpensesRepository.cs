@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CashFlow.Infrastructure.DataAccess.Repositories
 {
-    internal class ExpensesRepository : IExpenseReadOnlyRespository, IExpenseWriteOnlyRespository
+    internal class ExpensesRepository : IExpenseReadOnlyRespository, IExpenseWriteOnlyRespository, IExpenseUpdateOnlyRepository
     {
         private readonly CashFlowDbContext _dbContext;
 
@@ -35,11 +35,22 @@ namespace CashFlow.Infrastructure.DataAccess.Repositories
                                     .ToListAsync();
         }
 
-        public async Task<Expense?> GetById(long id)
+        async Task<Expense?> IExpenseReadOnlyRespository.GetById(long id)
         {
             return await _dbContext.Expenses
                                     .AsNoTracking()
                                     .FirstOrDefaultAsync(e => e.Id == id);
+        }
+
+        async Task<Expense?> IExpenseUpdateOnlyRepository.GetById(long id)
+        {
+            return await _dbContext.Expenses
+                                    .FirstOrDefaultAsync(e => e.Id == id);
+        }
+
+        public void Update(Expense expense)
+        {
+            _dbContext.Expenses.Update(expense);
         }
     }
 }
