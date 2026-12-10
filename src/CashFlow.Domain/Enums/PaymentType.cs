@@ -5,6 +5,6 @@
         Cash = 0,
         CreditCard = 1,
         DebitCard = 2,
-        EltronicTransfer = 3,
+        EletronicTransfer = 3,
     }
 }
