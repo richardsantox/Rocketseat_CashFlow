@@ -2,10 +2,11 @@ using CashFlow.Api.Filters;
 using CashFlow.Api.Middleware;
 using CashFlow.Application;
 using CashFlow.Infrastructure;
+using CashFlow.Infrastructure.Migrations;
 
 public partial class Program
 {
-    private static void Main(string[] args)
+    private static async Task Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
 
@@ -41,6 +42,14 @@ public partial class Program
 
         app.MapControllers();
 
+        await MigrateDatabase(app.Services);
+
         app.Run();
+    }
+
+    private static async Task MigrateDatabase(IServiceProvider services)
+    {
+        await using var scope = services.CreateAsyncScope();
+        await DataBaseMigration.MigrateDatabase(scope.ServiceProvider);
     }
 }
